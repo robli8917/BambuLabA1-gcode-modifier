@@ -1,0 +1,1207 @@
+; Bambu Lab A1 start G-code | annotated reading copy
+; Each numbered comment explains the original line immediately below it.
+; G-code comments start with a semicolon. Original commented-out commands stay disabled.
+; XYZ are axis positions, E is filament travel, and F is feedrate in mm/min.
+; Square brackets and braces contain Bambu Studio placeholders or expressions.
+; M622/M623 delimit firmware conditionals. Braced if/endif are evaluated by the slicer.
+; Reference profile:
+; https://github.com/bambulab/BambuStudio/blob/master/resources/profiles/BBL/machine/Bambu%20Lab%20A1%200.4%20nozzle%20template%20machine_start_gcode.json
+; The numbered explanations follow the supplied file's version and sequence.
+; [001] Profile header identifying the Bambu Lab A1.
+;===== machine: A1 =========================
+; [002] Profile date stamp, August 22, 2025.
+;===== date: 20250822 ==================
+; [003] Disable nozzle clog detection.
+G392 S0
+; [004] Run a Bambu-specific startup command. Its firmware behavior is unverified.
+M9833.2
+; [005] Disabled in the original. If enabled: Wait for queued moves to finish before proceeding.
+;M400
+; [006] Disabled in the original. If enabled: Report 1.717% print progress.
+;M73 P1.717
+; [007] Blank separator.
+
+; [008] Begin preheating the bed and hotend.
+;===== start to heat heatbead&hotend==========
+; [009] Set printer status 2 (heating).
+M1002 gcode_claim_action : 2
+; [010] Tell firmware the material type of the initial non-support filament, as filled in by the slicer.
+M1002 set_filament_type:{filament_type[initial_no_support_extruder]}
+; [011] Set the nozzle temperature to 140 C without waiting.
+M104 S140
+; [012] Set the bed temperature to [bed_temperature_initial_layer_single] (filled in by the slicer) without waiting.
+M140 S[bed_temperature_initial_layer_single]
+; [013] Blank separator.
+
+; [014] Begin the startup tune.
+;=====start printer sound ===================
+; [015] Energize the stepper motors.
+M17
+; [016] Wait for queued motion, then dwell for 1 second(s).
+M400 S1
+; [017] Start the Bambu startup sound sequence.
+M1006 S1
+; [018] Queue one sound frame. The three pitch codes are 0, 37, and 37 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C37 D10 M60 E37 F10 N60
+; [019] Queue one sound frame. The three pitch codes are 0, 41, and 41 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C41 D10 M60 E41 F10 N60
+; [020] Queue one sound frame. The three pitch codes are 0, 44, and 44 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C44 D10 M60 E44 F10 N60
+; [021] Queue one sound frame. The three pitch codes are 0, 0, and 0 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C0 D10 M60 E0 F10 N60
+; [022] Queue one sound frame. The three pitch codes are 43, 46, and 39 (0 is silent). The remaining fields set timing and levels.
+M1006 A43 B10 L100 C46 D10 M70 E39 F10 N80
+; [023] Queue one sound frame. The three pitch codes are 0, 0, and 0 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C0 D10 M60 E0 F10 N80
+; [024] Queue one sound frame. The three pitch codes are 0, 43, and 39 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C43 D10 M60 E39 F10 N80
+; [025] Queue one sound frame. The three pitch codes are 0, 0, and 0 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C0 D10 M60 E0 F10 N80
+; [026] Queue one sound frame. The three pitch codes are 0, 41, and 41 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C41 D10 M80 E41 F10 N80
+; [027] Queue one sound frame. The three pitch codes are 0, 44, and 44 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C44 D10 M80 E44 F10 N80
+; [028] Queue one sound frame. The three pitch codes are 0, 49, and 49 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C49 D10 M80 E49 F10 N80
+; [029] Queue one sound frame. The three pitch codes are 0, 0, and 0 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C0 D10 M80 E0 F10 N80
+; [030] Queue one sound frame. The three pitch codes are 44, 48, and 39 (0 is silent). The remaining fields set timing and levels.
+M1006 A44 B10 L100 C48 D10 M60 E39 F10 N80
+; [031] Queue one sound frame. The three pitch codes are 0, 0, and 0 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C0 D10 M60 E0 F10 N80
+; [032] Queue one sound frame. The three pitch codes are 0, 44, and 39 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C44 D10 M80 E39 F10 N80
+; [033] Queue one sound frame. The three pitch codes are 0, 0, and 0 (0 is silent). The remaining fields set timing and levels.
+M1006 A0 B10 L100 C0 D10 M60 E0 F10 N80
+; [034] Queue one sound frame. The three pitch codes are 43, 46, and 39 (0 is silent). The remaining fields set timing and levels.
+M1006 A43 B10 L100 C46 D10 M60 E39 F10 N80
+; [035] Wait for the startup tune to finish.
+M1006 W
+; [036] Release the stepper motors after the startup sound.
+M18 
+; [037] End the startup tune.
+;=====start printer sound ===================
+; [038] Blank separator.
+
+; [039] Move Z to establish clearance before homing.
+;=====avoid end stop =================
+; [040] Use relative XYZ distances from the current position.
+G91
+; [041] Run a guarded Z move up by up to 40 mm at 1200 mm/min using Bambu mode S2.
+G380 S2 Z40 F1200
+; [042] Run a guarded Z move down by up to 15 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-15 F1200
+; [043] Use absolute XYZ coordinates.
+G90
+; [044] Blank separator.
+
+; [045] Restore the printer's startup motion and control settings.
+;===== reset machine status =================
+; [046] Disabled in the original. If enabled: Apply small axis adjustments using Bambu's firmware-specific parameters.
+;M290 X39 Y39 Z8
+; [047] Set acceleration to 6000 mm/s^2.
+M204 S6000
+; [048] Blank separator.
+
+; [049] Issue a Bambu-specific command during startup state reset. The effect of S0 P0 is unverified.
+M630 S0 P0
+; [050] Use relative XYZ distances from the current position.
+G91
+; [051] Set stepper current for Z to 0.3 A.
+M17 Z0.3 ; lower the z-motor current
+; [052] Blank separator.
+
+; [053] Use absolute XYZ coordinates.
+G90
+; [054] Set stepper current for X to 0.65 A, Y to 1.2 A, Z to 0.6 A.
+M17 X0.65 Y1.2 Z0.6 ; reset motor current to default
+; [055] Switch on the logo lamp.
+M960 S5 P1 ; turn on logo lamp
+; [056] Use absolute XYZ coordinates.
+G90
+; [057] Reset the motion speed multiplier to 100%.
+M220 S100 ;Reset Feedrate
+; [058] Reset the extrusion flow multiplier to 100%.
+M221 S100 ;Reset Flowrate
+; [059] Reset remaining-time scaling to 1.0.
+M73.2   R1.0 ;Reset left time magnitude
+; [060] Disabled in the original. If enabled: Disable software travel limits on X, Y, and Z for service moves.
+;M211 X0 Y0 Z0 ; turn off soft endstop to prevent protential logic problem
+; [061] Blank separator.
+
+; [062] Begin the stepper cogging-noise reduction setup.
+;====== cog noise reduction=================
+; [063] Enable stepper cogging-noise reduction.
+M982.2 S1 ; turn on cog noise reduction
+; [064] Blank separator.
+
+; [065] Set printer status 13 (homing).
+M1002 gcode_claim_action : 13
+; [066] Blank separator.
+
+; [067] Run the Bambu profile's X homing command.
+G28 X
+; [068] Use relative XYZ distances from the current position.
+G91
+; [069] Move by Z 5 mm, set feedrate to 1200 mm/min.
+G1 Z5 F1200
+; [070] Use absolute XYZ coordinates.
+G90
+; [071] Move to X 128 mm, set feedrate to 30000 mm/min.
+G0 X128 F30000
+; [072] Move to Y 254 mm, set feedrate to 3000 mm/min.
+G0 Y254 F3000
+; [073] Use relative XYZ distances from the current position.
+G91
+; [074] Move by Z -5 mm, set feedrate to 1200 mm/min.
+G1 Z-5 F1200
+; [075] Blank separator.
+
+; [076] Wait for the nozzle temperature using 25 C. H140 supplies the upper bound for Bambu's temperature-window wait.
+M109 S25 H140
+; [077] Blank separator.
+
+; [078] Set stepper current for E to 0.3 A.
+M17 E0.3
+; [079] Use relative extrusion. Each E value is a filament amount for that move.
+M83
+; [080] Extrude 10 mm of filament, set feedrate to 1200 mm/min.
+G1 E10 F1200
+; [081] Retract 0.5 mm of filament, set feedrate to 30 mm/min.
+G1 E-0.5 F30
+; [082] Restore default stepper current settings.
+M17 D
+; [083] Blank separator.
+
+; [084] Home Z in low-precision mode (P0), with Bambu temperature parameter T140.
+G28 Z P0 T140; home z with low precision,permit 300deg temperature
+; [085] Set the nozzle temperature to {nozzle_temperature_initial_layer[initial_extruder]} (filled in by the slicer) without waiting.
+M104 S{nozzle_temperature_initial_layer[initial_extruder]}
+; [086] Blank separator.
+
+; [087] Read build_plate_detect_flag for the next firmware conditional.
+M1002 judge_flag build_plate_detect_flag
+; [088] Start a firmware block that runs if build_plate_detect_flag is true.
+M622 S1
+  ; [089] Run Bambu's build-plate detection routine.
+  G39.4
+  ; [090] Use absolute XYZ coordinates.
+  G90
+  ; [091] Move to Z 5 mm, set feedrate to 1200 mm/min.
+  G1 Z5 F1200
+; [092] End the firmware block for build_plate_detect_flag.
+M623
+; [093] Blank separator.
+
+; [094] Disabled in the original. If enabled: Wait for queued moves to finish before proceeding.
+;M400
+; [095] Disabled in the original. If enabled: Report 1.717% print progress.
+;M73 P1.717
+; [096] Blank separator.
+
+; [097] Begin material loading and nozzle temperature preparation.
+;===== prepare print temperature and material ==========
+; [098] Set printer status 24 (filament and temperature preparation).
+M1002 gcode_claim_action : 24
+; [099] Blank separator.
+
+; [100] Wait for queued moves to finish before proceeding.
+M400
+; [101] Disabled in the original. If enabled: Enable nozzle clog detection.
+;G392 S1
+; [102] Disable software travel limits on X, Y, and Z for service moves.
+M211 X0 Y0 Z0 ;turn off soft endstop
+; [103] Enable mechanical vibration suppression.
+M975 S1 ; turn on
+; [104] Blank separator.
+
+; [105] Use absolute XYZ coordinates.
+G90
+; [106] Move to X -28.5 mm, set feedrate to 30000 mm/min. This position is on the left-side purge and wipe path.
+G1 X-28.5 F30000
+; [107] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+G1 X-48.2 F3000
+; [108] Blank separator.
+
+; [109] Enable AMS filament-slot remapping.
+M620 M ;enable remap
+; [110] Begin the AMS material-switch block for the initial non-support filament.
+M620 S[initial_no_support_extruder]A   ; switch material if AMS exist
+    ; [111] Set printer status 4 (filament change).
+    M1002 gcode_claim_action : 4
+    ; [112] Wait for queued moves to finish before proceeding.
+    M400
+    ; [113] Temporarily mark filament type as unknown.
+    M1002 set_filament_type:UNKNOWN
+    ; [114] Wait for the nozzle temperature using [nozzle_temperature_initial_layer] (filled in by the slicer).
+    M109 S[nozzle_temperature_initial_layer]
+    ; [115] Set the nozzle temperature to 250 C without waiting.
+    M104 S250
+    ; [116] Wait for queued moves to finish before proceeding.
+    M400
+    ; [117] Select the slicer-designated initial non-support filament.
+    T[initial_no_support_extruder]
+    ; [118] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+    G1 X-48.2 F3000
+    ; [119] Wait for queued moves to finish before proceeding.
+    M400
+; [120] Blank separator.
+
+    ; [121] Set AMS flushing parameters. Divide volumetric speed by 2.4053 mm^2 (the area of 1.75 mm filament), then multiply by 60 for mm/min. The slicer supplies the flush temperature.
+    M620.1 E F{flush_volumetric_speeds[initial_no_support_extruder]/2.4053*60} T{flush_temperatures[initial_no_support_extruder]}
+    ; [122] Wait for the nozzle temperature using 250 C.
+    M109 S250 ;set nozzle to common flush temp
+    ; [123] Set fan channel 1 off.
+    M106 P1 S0
+    ; [124] Reset the extruder coordinate to zero without moving filament.
+    G92 E0
+    ; [125] Extrude 50 mm of filament, set feedrate to 200 mm/min.
+    G1 E50 F200
+    ; [126] Wait for queued moves to finish before proceeding.
+    M400
+    ; [127] Tell firmware the material type of the initial non-support filament, as filled in by the slicer.
+    M1002 set_filament_type:{filament_type[initial_no_support_extruder]}
+; [128] Finish the AMS material-switch block for the selected filament.
+M621 S[initial_no_support_extruder]A
+; [129] Blank separator.
+
+; [130] Wait for the nozzle temperature using {flush_temperatures[initial_no_support_extruder]} (filled in by the slicer). H300 supplies the upper bound for Bambu's temperature-window wait.
+M109 S{flush_temperatures[initial_no_support_extruder]} H300
+; [131] Reset the extruder coordinate to zero without moving filament.
+G92 E0
+; [132] Extrude 50 mm of filament, set feedrate to 200 mm/min.
+G1 E50 F200 ; lower extrusion speed to avoid clog
+; [133] Wait for queued moves to finish before proceeding.
+M400
+; [134] Set fan channel 1 to 178/255.
+M106 P1 S178
+; [135] Reset the extruder coordinate to zero without moving filament.
+G92 E0
+; [136] Extrude 5 mm of filament, set feedrate to 200 mm/min.
+G1 E5 F200
+; [137] Set the nozzle temperature to {nozzle_temperature_initial_layer[initial_no_support_extruder]} (filled in by the slicer) without waiting.
+M104 S{nozzle_temperature_initial_layer[initial_no_support_extruder]}
+; [138] Reset the extruder coordinate to zero without moving filament.
+G92 E0
+; [139] Retract 0.5 mm of filament, set feedrate to 300 mm/min.
+G1 E-0.5 F300
+; [140] Blank separator.
+
+; [141] Move to X -28.5 mm, set feedrate to 30000 mm/min. This position is on the left-side purge and wipe path.
+G1 X-28.5 F30000
+; [142] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+G1 X-48.2 F3000
+; [143] Move to X -28.5 mm, set feedrate to 30000 mm/min. This pass shakes loose purge waste.
+G1 X-28.5 F30000 ;wipe and shake
+; [144] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+G1 X-48.2 F3000
+; [145] Move to X -28.5 mm, set feedrate to 30000 mm/min. This pass shakes loose purge waste.
+G1 X-28.5 F30000 ;wipe and shake
+; [146] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+G1 X-48.2 F3000
+; [147] Blank separator.
+
+; [148] Disabled in the original. If enabled: Disable nozzle clog detection.
+;G392 S0
+; [149] Blank separator.
+
+; [150] Wait for queued moves to finish before proceeding.
+M400
+; [151] Set fan channel 1 off.
+M106 P1 S0
+; [152] Section marker for prepare print temperature and material end.
+;===== prepare print temperature and material end =====
+; [153] Blank separator.
+
+; [154] Disabled in the original. If enabled: Wait for queued moves to finish before proceeding.
+;M400
+; [155] Disabled in the original. If enabled: Report 1.717% print progress.
+;M73 P1.717
+; [156] Blank separator.
+
+; [157] Begin the automatic extrusion calibration sequence.
+;===== auto extrude cali start =========================
+; [158] Enable mechanical vibration suppression.
+M975 S1
+; [159] Disabled in the original. If enabled: Enable nozzle clog detection.
+;G392 S1
+; [160] Blank separator.
+
+; [161] Use absolute XYZ coordinates.
+G90
+; [162] Use relative extrusion. Each E value is a filament amount for that move.
+M83
+; [163] Issue Bambu's special T1000 tool-selection command. Its exact firmware effect is unverified.
+T1000
+; [164] Move to X -48.2 mm, Y 0 mm, Z 10 mm, set feedrate to 10000 mm/min. This position is on the left-side purge and wipe path.
+G1 X-48.2 Y0 Z10 F10000
+; [165] Wait for queued moves to finish before proceeding.
+M400
+; [166] Temporarily mark filament type as unknown.
+M1002 set_filament_type:UNKNOWN
+; [167] Blank separator.
+
+; [168] Enable filament runout detection.
+M412 S1 ;  ===turn on  filament runout detection===
+; [169] Wait for queued motion, then dwell for 10 ms.
+M400 P10
+; [170] Enable filament tangle detection.
+M620.3 W1; === turn on filament tangle detection===
+; [171] Wait for queued motion, then dwell for 2 second(s).
+M400 S2
+; [172] Blank separator.
+
+; [173] Tell firmware the material type of the initial non-support filament, as filled in by the slicer.
+M1002 set_filament_type:{filament_type[initial_no_support_extruder]}
+; [174] Blank separator.
+
+; [175] Disabled in the original. If enabled: Force the extrusion calibration flag on.
+;M1002 set_flag extrude_cali_flag=1
+; [176] Read extrude_cali_flag for the next firmware conditional.
+M1002 judge_flag extrude_cali_flag
+; [177] Blank separator.
+
+; [178] Start a firmware block that runs if extrude_cali_flag is true.
+M622 J1
+    ; [179] Set printer status 8 (extrusion calibration).
+    M1002 gcode_claim_action : 8
+; [180] Blank separator.
+
+    ; [181] Wait for the nozzle temperature using {nozzle_temperature[initial_extruder]} (filled in by the slicer).
+    M109 S{nozzle_temperature[initial_extruder]}
+    ; [182] Extrude 10 mm of filament, use slicer-calculated feedrate {outer_wall_volumetric_speed/2.4*60}.
+    G1 E10 F{outer_wall_volumetric_speed/2.4*60}
+    ; [183] Run dynamic extrusion compensation calibration using a filament speed derived from outer-wall flow and the configured nozzle diameter. A0.3 is a firmware calibration parameter.
+    M983 F{outer_wall_volumetric_speed/2.4} A0.3 H[nozzle_diameter]; cali dynamic extrusion compensation
+; [184] Blank separator.
+
+    ; [185] Set fan channel 1 to 255/255 (full speed).
+    M106 P1 S255
+    ; [186] Wait for queued motion, then dwell for 5 second(s).
+    M400 S5
+    ; [187] Move to X -28.5 mm, set feedrate to 18000 mm/min. This position is on the left-side purge and wipe path.
+    G1 X-28.5 F18000
+    ; [188] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+    G1 X-48.2 F3000
+    ; [189] Move to X -28.5 mm, set feedrate to 18000 mm/min. This pass shakes loose purge waste.
+    G1 X-28.5 F18000 ;wipe and shake
+    ; [190] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+    G1 X-48.2 F3000
+    ; [191] Move to X -28.5 mm, set feedrate to 12000 mm/min. This pass shakes loose purge waste.
+    G1 X-28.5 F12000 ;wipe and shake
+    ; [192] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+    G1 X-48.2 F3000
+    ; [193] Wait for queued moves to finish before proceeding.
+    M400
+    ; [194] Set fan channel 1 off.
+    M106 P1 S0
+; [195] Blank separator.
+
+    ; [196] Check the result of the last extrusion calibration for the next conditional.
+    M1002 judge_last_extrude_cali_success
+    ; [197] Start a firmware block that runs if last extrusion calibration succeeded is false.
+    M622 J0
+        ; [198] Run dynamic extrusion compensation calibration using a filament speed derived from outer-wall flow and the configured nozzle diameter. A0.3 is a firmware calibration parameter.
+        M983 F{outer_wall_volumetric_speed/2.4} A0.3 H[nozzle_diameter]; cali dynamic extrusion compensation
+        ; [199] Set fan channel 1 to 255/255 (full speed).
+        M106 P1 S255
+        ; [200] Wait for queued motion, then dwell for 5 second(s).
+        M400 S5
+        ; [201] Move to X -28.5 mm, set feedrate to 18000 mm/min. This position is on the left-side purge and wipe path.
+        G1 X-28.5 F18000
+        ; [202] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+        G1 X-48.2 F3000
+        ; [203] Move to X -28.5 mm, set feedrate to 18000 mm/min. This pass shakes loose purge waste.
+        G1 X-28.5 F18000 ;wipe and shake
+        ; [204] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+        G1 X-48.2 F3000
+        ; [205] Move to X -28.5 mm, set feedrate to 12000 mm/min. This pass shakes loose purge waste.
+        G1 X-28.5 F12000 ;wipe and shake
+        ; [206] Wait for queued moves to finish before proceeding.
+        M400
+        ; [207] Set fan channel 1 off.
+        M106 P1 S0
+    ; [208] End the firmware block for last extrusion calibration succeeded.
+    M623
+; [209] Blank separator.
+    
+    ; [210] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+    G1 X-48.2 F3000
+    ; [211] Wait for queued moves to finish before proceeding.
+    M400
+    ; [212] Run the next Bambu extrusion calibration command with the derived filament speed and nozzle diameter. The exact A, E, and S meanings are unverified.
+    M984 A0.1 E1 S1 F{outer_wall_volumetric_speed/2.4} H[nozzle_diameter]
+    ; [213] Set fan channel 1 to 178/255.
+    M106 P1 S178
+    ; [214] Wait for queued motion, then dwell for 7 second(s).
+    M400 S7
+    ; [215] Move to X -28.5 mm, set feedrate to 18000 mm/min. This position is on the left-side purge and wipe path.
+    G1 X-28.5 F18000
+    ; [216] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+    G1 X-48.2 F3000
+    ; [217] Move to X -28.5 mm, set feedrate to 18000 mm/min. This pass shakes loose purge waste.
+    G1 X-28.5 F18000 ;wipe and shake
+    ; [218] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+    G1 X-48.2 F3000
+    ; [219] Move to X -28.5 mm, set feedrate to 12000 mm/min. This pass shakes loose purge waste.
+    G1 X-28.5 F12000 ;wipe and shake
+    ; [220] Move to X -48.2 mm, set feedrate to 3000 mm/min. This position is on the left-side purge and wipe path.
+    G1 X-48.2 F3000
+    ; [221] Wait for queued moves to finish before proceeding.
+    M400
+    ; [222] Set fan channel 1 off.
+    M106 P1 S0
+; [223] End the firmware block for extrude_cali_flag.
+M623 ; end of "draw extrinsic para cali paint"
+; [224] Blank separator.
+
+; [225] Disabled in the original. If enabled: Disable nozzle clog detection.
+;G392 S0
+; [226] Section marker for auto extrude calibration end.
+;===== auto extrude cali end ========================
+; [227] Blank separator.
+
+; [228] Disabled in the original. If enabled: Wait for queued moves to finish before proceeding.
+;M400
+; [229] Disabled in the original. If enabled: Report 1.717% print progress.
+;M73 P1.717
+; [230] Blank separator.
+
+; [231] Set the nozzle temperature to 170 C without waiting.
+M104 S170 ; prepare to wipe nozzle
+; [232] Set the default part cooling fan to 255/255 (full speed).
+M106 S255 ; turn on fan
+; [233] Blank separator.
+
+; [234] Begin the disabled mechanical resonance check sequence.
+;===== mech mode fast check start =====================
+; [235] Disabled in the original. If enabled: Set printer status 3 (mechanical check).
+;M1002 gcode_claim_action : 3
+; [236] Blank separator.
+
+; [237] Disabled in the original. If enabled: Move to X 128 mm, Y 128 mm, set feedrate to 20000 mm/min.
+;G1 X128 Y128 F20000
+; [238] Disabled in the original. If enabled: Move to Z 5 mm, set feedrate to 1200 mm/min.
+;G1 Z5 F1200
+; [239] Disabled in the original. If enabled: Wait for queued motion, then dwell for 200 ms.
+;M400 P200
+; [240] Disabled in the original. If enabled: Run a Bambu mechanical resonance check on channel Q1 using firmware-specific test parameters.
+;M970.3 Q1 A5 K0 O3
+; [241] Disabled in the original. If enabled: Run the follow-up firmware step for the mechanical resonance check on channel Q1.
+;M974 Q1 S2 P0
+; [242] Blank separator.
+
+; [243] Disabled in the original. If enabled: Run a Bambu mechanical resonance check on channel Q1 using firmware-specific test parameters.
+;M970.2 Q1 K1 W58 Z0.1
+; [244] Disabled in the original. If enabled: Run the follow-up firmware step for the mechanical resonance check.
+;M974 S2
+; [245] Blank separator.
+
+; [246] Disabled in the original. If enabled: Move to X 128 mm, Y 128 mm, set feedrate to 20000 mm/min.
+;G1 X128 Y128 F20000
+; [247] Disabled in the original. If enabled: Move to Z 5 mm, set feedrate to 1200 mm/min.
+;G1 Z5 F1200
+; [248] Disabled in the original. If enabled: Wait for queued motion, then dwell for 200 ms.
+;M400 P200
+; [249] Disabled in the original. If enabled: Run a Bambu mechanical resonance check on channel Q0 using firmware-specific test parameters.
+;M970.3 Q0 A10 K0 O1
+; [250] Disabled in the original. If enabled: Run the follow-up firmware step for the mechanical resonance check on channel Q0.
+;M974 Q0 S2 P0
+; [251] Blank separator.
+
+; [252] Disabled in the original. If enabled: Run a Bambu mechanical resonance check on channel Q0 using firmware-specific test parameters.
+;M970.2 Q0 K1 W78 Z0.1
+; [253] Disabled in the original. If enabled: Run the follow-up firmware step for the mechanical resonance check.
+;M974 S2
+; [254] Blank separator.
+
+; [255] Disabled in the original. If enabled: Enable mechanical vibration suppression.
+;M975 S1
+; [256] Disabled in the original. If enabled: Set feedrate to 30000 mm/min.
+;G1 F30000
+; [257] Disabled in the original. If enabled: Move to X 0 mm, Y 5 mm, reuse the current feedrate.
+;G1 X0 Y5
+; [258] Disabled in the original. If enabled: Run the Bambu profile's X homing command.
+;G28 X ; re-home XY
+; [259] Blank separator.
+
+; [260] Disabled in the original. If enabled: Move to Z 4 mm, set feedrate to 1200 mm/min.
+;G1 Z4 F1200
+; [261] Blank separator.
+
+; [262] Section marker for mech mode fast check end.
+;===== mech mode fast check end =======================
+; [263] Blank separator.
+
+; [264] Disabled in the original. If enabled: Wait for queued moves to finish before proceeding.
+;M400
+; [265] Disabled in the original. If enabled: Report 1.717% print progress.
+;M73 P1.717
+; [266] Blank separator.
+
+; [267] Section marker for wipe nozzle.
+;===== wipe nozzle ===============================
+; [268] Set printer status 14 (nozzle cleaning).
+M1002 gcode_claim_action : 14
+; [269] Blank separator.
+
+; [270] Enable mechanical vibration suppression.
+M975 S1
+; [271] Set the default part cooling fan to 255/255 (full speed).
+M106 S255 ; turn on fan (G28 has turn off fan)
+; [272] Save the current software travel-limit state.
+M211 S; push soft endstop status
+; [273] Disable software travel limits on X, Y, and Z for service moves.
+M211 X0 Y0 Z0 ;turn off Z axis endstop
+; [274] Blank separator.
+
+; [275] Begin removing waste by lowering the nozzle at successive points.
+;===== remove waste by touching start =====
+; [276] Blank separator.
+
+; [277] Set the nozzle temperature to 170 C without waiting.
+M104 S170 ; set temp down to heatbed acceptable
+; [278] Blank separator.
+
+; [279] Use relative extrusion. Each E value is a filament amount for that move.
+M83
+; [280] Retract 1 mm of filament, set feedrate to 500 mm/min.
+G1 E-1 F500
+; [281] Use absolute XYZ coordinates.
+G90
+; [282] Use relative extrusion. Each E value is a filament amount for that move.
+M83
+; [283] Blank separator.
+
+; [284] Wait for the nozzle temperature using 170 C.
+M109 S170
+; [285] Move to X 108 mm, Y -0.5 mm, set feedrate to 30000 mm/min.
+G0 X108 Y-0.5 F30000
+; [286] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [287] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [288] Move to X 110 mm, set feedrate to 10000 mm/min.
+G1 X110 F10000
+; [289] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [290] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [291] Move to X 112 mm, set feedrate to 10000 mm/min.
+G1 X112 F10000
+; [292] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [293] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [294] Move to X 114 mm, set feedrate to 10000 mm/min.
+G1 X114 F10000
+; [295] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [296] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [297] Move to X 116 mm, set feedrate to 10000 mm/min.
+G1 X116 F10000
+; [298] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [299] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [300] Move to X 118 mm, set feedrate to 10000 mm/min.
+G1 X118 F10000
+; [301] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [302] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [303] Move to X 120 mm, set feedrate to 10000 mm/min.
+G1 X120 F10000
+; [304] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [305] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [306] Move to X 122 mm, set feedrate to 10000 mm/min.
+G1 X122 F10000
+; [307] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [308] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [309] Move to X 124 mm, set feedrate to 10000 mm/min.
+G1 X124 F10000
+; [310] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [311] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [312] Move to X 126 mm, set feedrate to 10000 mm/min.
+G1 X126 F10000
+; [313] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [314] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [315] Move to X 128 mm, set feedrate to 10000 mm/min.
+G1 X128 F10000
+; [316] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [317] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [318] Move to X 130 mm, set feedrate to 10000 mm/min.
+G1 X130 F10000
+; [319] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [320] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [321] Move to X 132 mm, set feedrate to 10000 mm/min.
+G1 X132 F10000
+; [322] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [323] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [324] Move to X 134 mm, set feedrate to 10000 mm/min.
+G1 X134 F10000
+; [325] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [326] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [327] Move to X 136 mm, set feedrate to 10000 mm/min.
+G1 X136 F10000
+; [328] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [329] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [330] Move to X 138 mm, set feedrate to 10000 mm/min.
+G1 X138 F10000
+; [331] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [332] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [333] Move to X 140 mm, set feedrate to 10000 mm/min.
+G1 X140 F10000
+; [334] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [335] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [336] Move to X 142 mm, set feedrate to 10000 mm/min.
+G1 X142 F10000
+; [337] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [338] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [339] Move to X 144 mm, set feedrate to 10000 mm/min.
+G1 X144 F10000
+; [340] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [341] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [342] Move to X 146 mm, set feedrate to 10000 mm/min.
+G1 X146 F10000
+; [343] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [344] Move to Z 2 mm, lift between contact points, set feedrate to 1200 mm/min.
+G1 Z2 F1200
+; [345] Move to X 148 mm, set feedrate to 10000 mm/min.
+G1 X148 F10000
+; [346] Run a guarded Z move down by up to 5 mm at 1200 mm/min using Bambu mode S3.
+G380 S3 Z-5 F1200
+; [347] Blank separator.
+
+; [348] Move to Z 5 mm, set feedrate to 30000 mm/min.
+G1 Z5 F30000
+; [349] Section marker for remove waste by touching end.
+;===== remove waste by touching end =====
+; [350] Blank separator.
+
+; [351] Move to Z 10 mm, set feedrate to 1200 mm/min.
+G1 Z10 F1200
+; [352] Move to X 118 mm, Y 261 mm, set feedrate to 30000 mm/min.
+G0 X118 Y261 F30000
+; [353] Move to Z 5 mm, set feedrate to 1200 mm/min.
+G1 Z5 F1200
+; [354] Wait for the nozzle temperature using {nozzle_temperature_initial_layer[initial_extruder]-50} (filled in by the slicer).
+M109 S{nozzle_temperature_initial_layer[initial_extruder]-50}
+; [355] Blank separator.
+
+; [356] Home Z in low-precision mode (P0), with Bambu temperature parameter T300.
+G28 Z P0 T300; home z with low precision,permit 300deg temperature
+; [357] Disable bed mesh compensation.
+G29.2 S0 ; turn off ABL
+; [358] Set the nozzle temperature to 140 C without waiting.
+M104 S140 ; prepare to abl
+; [359] Move to Z 5 mm, set feedrate to 20000 mm/min.
+G0 Z5 F20000
+; [360] Blank separator.
+
+; [361] Move to X 128 mm, Y 261 mm, set feedrate to 20000 mm/min.
+G0 X128 Y261 F20000  ; move to exposed steel surface
+; [362] Move to Z -1.01 mm, set feedrate to 1200 mm/min. Bring the nozzle down to the steel wiping surface.
+G0 Z-1.01 F1200      ; stop the nozzle
+; [363] Blank separator.
+
+; [364] Use relative XYZ distances from the current position.
+G91
+; [365] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Set feedrate to 2000.1 mm/min.
+G2 I1 J0 X2 Y0 F2000.1
+; [366] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [367] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [368] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [369] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [370] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [371] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [372] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [373] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [374] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [375] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [376] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [377] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [378] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [379] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [380] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [381] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [382] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [383] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [384] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [385] Blank separator.
+
+; [386] Use absolute XYZ coordinates.
+G90
+; [387] Move to Z 10 mm, set feedrate to 1200 mm/min.
+G1 Z10 F1200
+; [388] Blank separator.
+
+; [389] Begin wiping the nozzle back and forth across the brush.
+;===== brush material wipe nozzle =====
+; [390] Blank separator.
+
+; [391] Use absolute XYZ coordinates.
+G90
+; [392] Move to Y 250 mm, set feedrate to 30000 mm/min.
+G1 Y250 F30000
+; [393] Move to X 55 mm, reuse the current feedrate.
+G1 X55
+; [394] Move to Z 1.300 mm, set feedrate to 1200 mm/min.
+G1 Z1.300 F1200
+; [395] Move to Y 262.5 mm, set feedrate to 6000 mm/min.
+G1 Y262.5 F6000
+; [396] Use relative XYZ distances from the current position.
+G91
+; [397] Move by X -35 mm, set feedrate to 30000 mm/min.
+G1 X-35 F30000
+; [398] Move by Y -0.5 mm, shift to the next brush pass, reuse the current feedrate.
+G1 Y-0.5
+; [399] Move by X 45 mm, reuse the current feedrate.
+G1 X45
+; [400] Move by Y -0.5 mm, shift to the next brush pass, reuse the current feedrate.
+G1 Y-0.5
+; [401] Move by X -45 mm, reuse the current feedrate.
+G1 X-45
+; [402] Move by Y -0.5 mm, shift to the next brush pass, reuse the current feedrate.
+G1 Y-0.5
+; [403] Move by X 45 mm, reuse the current feedrate.
+G1 X45
+; [404] Move by Y -0.5 mm, shift to the next brush pass, reuse the current feedrate.
+G1 Y-0.5
+; [405] Move by X -45 mm, reuse the current feedrate.
+G1 X-45
+; [406] Move by Y -0.5 mm, shift to the next brush pass, reuse the current feedrate.
+G1 Y-0.5
+; [407] Move by X 45 mm, reuse the current feedrate.
+G1 X45
+; [408] Move by Z 5.000 mm, set feedrate to 1200 mm/min.
+G1 Z5.000 F1200
+; [409] Blank separator.
+
+; [410] Use absolute XYZ coordinates.
+G90
+; [411] Move to X 30 mm, Y 250.000 mm, set feedrate to 30000 mm/min.
+G1 X30 Y250.000 F30000
+; [412] Move to Z 1.300 mm, set feedrate to 1200 mm/min.
+G1 Z1.300 F1200
+; [413] Move to Y 262.5 mm, set feedrate to 6000 mm/min.
+G1 Y262.5 F6000
+; [414] Use relative XYZ distances from the current position.
+G91
+; [415] Move by X 35 mm, set feedrate to 30000 mm/min.
+G1 X35 F30000
+; [416] Move by Y -0.5 mm, shift to the next brush pass, reuse the current feedrate.
+G1 Y-0.5
+; [417] Move by X -45 mm, reuse the current feedrate.
+G1 X-45
+; [418] Move by Y -0.5 mm, shift to the next brush pass, reuse the current feedrate.
+G1 Y-0.5
+; [419] Move by X 45 mm, reuse the current feedrate.
+G1 X45
+; [420] Move by Y -0.5 mm, shift to the next brush pass, reuse the current feedrate.
+G1 Y-0.5
+; [421] Move by X -45 mm, reuse the current feedrate.
+G1 X-45
+; [422] Move by Y -0.5 mm, shift to the next brush pass, reuse the current feedrate.
+G1 Y-0.5
+; [423] Move by X 45 mm, reuse the current feedrate.
+G1 X45
+; [424] Move by Y -0.5 mm, shift to the next brush pass, reuse the current feedrate.
+G1 Y-0.5
+; [425] Move by X -45 mm, reuse the current feedrate.
+G1 X-45
+; [426] Move by Z 10.000 mm, set feedrate to 1200 mm/min.
+G1 Z10.000 F1200
+; [427] Blank separator.
+
+; [428] Section marker for brush material wipe nozzle end.
+;===== brush material wipe nozzle end =====
+; [429] Blank separator.
+
+; [430] Use absolute XYZ coordinates.
+G90
+; [431] Disabled in the original. If enabled: Move to X 128 mm, Y 261 mm, set feedrate to 20000 mm/min.
+;G0 X128 Y261 F20000  ; move to exposed steel surface
+; [432] Move to Y 250 mm, set feedrate to 30000 mm/min.
+G1 Y250 F30000
+; [433] Move to X 138 mm, reuse the current feedrate.
+G1 X138
+; [434] Move to Y 261 mm, reuse the current feedrate.
+G1 Y261
+; [435] Move to Z -1.01 mm, set feedrate to 1200 mm/min. Bring the nozzle down to the steel wiping surface.
+G0 Z-1.01 F1200      ; stop the nozzle
+; [436] Blank separator.
+
+; [437] Use relative XYZ distances from the current position.
+G91
+; [438] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Set feedrate to 2000.1 mm/min.
+G2 I1 J0 X2 Y0 F2000.1
+; [439] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [440] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [441] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [442] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [443] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [444] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [445] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [446] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [447] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [448] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [449] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [450] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [451] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [452] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [453] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [454] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [455] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [456] Wipe with a clockwise XY semicircle. Move X by 2 mm with the center 1 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I1 J0 X2
+; [457] Wipe with a clockwise XY semicircle. Move X by -1.5 mm with the center -0.75 mm from the start in X and 0 mm in Y. Reuse the arc feedrate.
+G2 I-0.75 J0 X-1.5
+; [458] Blank separator.
+
+; [459] Wait for the nozzle temperature using 140 C.
+M109 S140
+; [460] Set the default part cooling fan to 255/255 (full speed).
+M106 S255 ; turn on fan (G28 has turn off fan)
+; [461] Blank separator.
+
+; [462] Restore the saved software travel-limit state.
+M211 R; pop softend status
+; [463] Blank separator.
+
+; [464] Section marker for wipe nozzle end.
+;===== wipe nozzle end ================================
+; [465] Blank separator.
+
+; [466] Disabled in the original. If enabled: Wait for queued moves to finish before proceeding.
+;M400
+; [467] Disabled in the original. If enabled: Report 1.717% print progress.
+;M73 P1.717
+; [468] Blank separator.
+
+; [469] Section marker for bed leveling.
+;===== bed leveling ==================================
+; [470] Read g29_before_print_flag for the next firmware conditional.
+M1002 judge_flag g29_before_print_flag
+; [471] Blank separator.
+
+; [472] Use absolute XYZ coordinates.
+G90
+; [473] Move to Z 5 mm, set feedrate to 1200 mm/min.
+G1 Z5 F1200
+; [474] Move to X 0 mm, Y 0 mm, set feedrate to 30000 mm/min.
+G1 X0 Y0 F30000
+; [475] Enable bed mesh compensation.
+G29.2 S1 ; turn on ABL
+; [476] Blank separator.
+
+; [477] Wait for the bed temperature using [bed_temperature_initial_layer_single] (filled in by the slicer).
+M190 S[bed_temperature_initial_layer_single]; ensure bed temp
+; [478] Wait for the nozzle temperature using 140 C.
+M109 S140
+; [479] Set the default part cooling fan off.
+M106 S0 ; turn off fan , too noisy
+; [480] Blank separator.
+
+; [481] Start a firmware block that runs if g29_before_print_flag is true.
+M622 J1
+    ; [482] Set printer status 1 (bed leveling).
+    M1002 gcode_claim_action : 1
+    ; [483] Probe the bed over the slicer-supplied first-layer rectangle. X/Y are its minimum coordinates and I/J are its width and depth.
+    G29 A1 X{first_layer_print_min[0]} Y{first_layer_print_min[1]} I{first_layer_print_size[0]} J{first_layer_print_size[1]}
+    ; [484] Wait for queued moves to finish before proceeding.
+    M400
+    ; [485] Save the calibration data to printer storage.
+    M500 ; save cali data
+; [486] End the firmware block for g29_before_print_flag.
+M623
+; [487] Section marker for bed leveling end.
+;===== bed leveling end ================================
+; [488] Blank separator.
+
+; [489] Begin the conditional re-home after wiping.
+;===== home after wipe mouth============================
+; [490] Read g29_before_print_flag for the next firmware conditional.
+M1002 judge_flag g29_before_print_flag
+; [491] Start a firmware block that runs if g29_before_print_flag is false.
+M622 J0
+; [492] Blank separator.
+
+    ; [493] Set printer status 13 (homing).
+    M1002 gcode_claim_action : 13
+    ; [494] Home all axes.
+    G28
+; [495] Blank separator.
+
+; [496] End the firmware block for g29_before_print_flag.
+M623
+; [497] Blank separator.
+
+; [498] Section marker for home after nozzle cleaning end.
+;===== home after wipe mouth end =======================
+; [499] Blank separator.
+
+; [500] Disabled in the original. If enabled: Wait for queued moves to finish before proceeding.
+;M400
+; [501] Disabled in the original. If enabled: Report 1.717% print progress.
+;M73 P1.717
+; [502] Blank separator.
+
+; [503] Move to X 108.000 mm, Y -0.500 mm, set feedrate to 30000 mm/min.
+G1 X108.000 Y-0.500 F30000
+; [504] Move to Z 0.300 mm, set feedrate to 1200 mm/min.
+G1 Z0.300 F1200
+; [505] Wait for queued moves to finish before proceeding.
+M400
+; [506] Run a Bambu-specific Z preparation command before the priming line, passing Z0.32. Its exact firmware behavior is unverified.
+G2814 Z0.32
+; [507] Blank separator.
+
+; [508] Set the nozzle temperature to {nozzle_temperature_initial_layer[initial_extruder]} (filled in by the slicer) without waiting.
+M104 S{nozzle_temperature_initial_layer[initial_extruder]} ; prepare to print
+; [509] Blank separator.
+
+; [510] Begin an older, disabled nozzle priming line.
+;===== nozzle load line ===============================
+; [511] Disabled in the original. If enabled: Use absolute XYZ coordinates.
+;G90
+; [512] Disabled in the original. If enabled: Use relative extrusion. Each E value is a filament amount for that move.
+;M83
+; [513] Disabled in the original. If enabled: Move to absolute Z 5 mm, set feedrate to 1200 mm/min.
+;G1 Z5 F1200
+; [514] Disabled in the original. If enabled: Move to absolute X 88 mm, Y -0.5 mm, set feedrate to 20000 mm/min.
+;G1 X88 Y-0.5 F20000
+; [515] Disabled in the original. If enabled: Move to absolute Z 0.3 mm, set feedrate to 1200 mm/min.
+;G1 Z0.3 F1200
+; [516] Blank separator.
+
+; [517] Disabled in the original. If enabled: Wait for the nozzle temperature using {nozzle_temperature_initial_layer[initial_extruder]} (filled in by the slicer).
+;M109 S{nozzle_temperature_initial_layer[initial_extruder]}
+; [518] Blank separator.
+
+; [519] Disabled in the original. If enabled: Extrude 2 mm of filament, set feedrate to 300 mm/min.
+;G1 E2 F300
+; [520] Disabled in the original. If enabled: Move to absolute X 168 mm, extrude 4.989 mm of filament, set feedrate to 6000 mm/min.
+;G1 X168 E4.989 F6000
+; [521] Disabled in the original. If enabled: Move to absolute Z 1 mm, set feedrate to 1200 mm/min.
+;G1 Z1 F1200
+; [522] Section marker for nozzle load line end.
+;===== nozzle load line end ===========================
+; [523] Blank separator.
+
+; [524] Begin the front-edge priming and extrusion test lines.
+;===== extrude cali test ===============================
+; [525] Blank separator.
+
+; [526] Wait for queued moves to finish before proceeding.
+M400
+    ; [527] Save the current extrusion compensation setting.
+    M900 S
+    ; [528] Clear extrusion compensation for the first test line.
+    M900 C
+    ; [529] Use absolute XYZ coordinates.
+    G90
+    ; [530] Use relative extrusion. Each E value is a filament amount for that move.
+    M83
+; [531] Blank separator.
+
+    ; [532] Wait for the nozzle temperature using {nozzle_temperature_initial_layer[initial_extruder]} (filled in by the slicer).
+    M109 S{nozzle_temperature_initial_layer[initial_extruder]}
+    ; [533] Move to X 128 mm, extrude 8 mm of filament, drawing the first line's initial prime at a speed derived from outer-wall flow.
+    G0 X128 E8  F{outer_wall_volumetric_speed/(24/20)    * 60}
+    ; [534] Move to X 133 mm, extrude .3742 mm of filament, at one quarter of the test speed calculated from outer-wall flow and a 0.3 x 0.5 mm cross-section.
+    G0 X133 E.3742  F{outer_wall_volumetric_speed/(0.3*0.5)/4     * 60}
+    ; [535] Move to X 138 mm, extrude .3742 mm of filament, at the full test speed calculated from outer-wall flow and a 0.3 x 0.5 mm cross-section.
+    G0 X138 E.3742  F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}
+    ; [536] Move to X 143 mm, extrude .3742 mm of filament, at one quarter of the test speed calculated from outer-wall flow and a 0.3 x 0.5 mm cross-section.
+    G0 X143 E.3742  F{outer_wall_volumetric_speed/(0.3*0.5)/4     * 60}
+    ; [537] Move to X 148 mm, extrude .3742 mm of filament, at the full test speed calculated from outer-wall flow and a 0.3 x 0.5 mm cross-section.
+    G0 X148 E.3742  F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}
+    ; [538] Move to X 153 mm, extrude .3742 mm of filament, at one quarter of the test speed calculated from outer-wall flow and a 0.3 x 0.5 mm cross-section.
+    G0 X153 E.3742  F{outer_wall_volumetric_speed/(0.3*0.5)/4     * 60}
+    ; [539] Use relative XYZ distances from the current position.
+    G91
+    ; [540] Move by X 1 mm, Z -0.300 mm, reuse the current feedrate. This starts the end-of-line nozzle move without commanded extrusion.
+    G1 X1 Z-0.300
+    ; [541] Move by X 4 mm, reuse the current feedrate.
+    G1 X4
+    ; [542] Move by Z 1 mm, set feedrate to 1200 mm/min.
+    G1 Z1 F1200
+    ; [543] Use absolute XYZ coordinates.
+    G90
+    ; [544] Wait for queued moves to finish before proceeding.
+    M400
+; [545] Blank separator.
+
+; [546] Restore the saved extrusion compensation setting.
+M900 R
+; [547] Blank separator.
+
+; [548] Read extrude_cali_flag for the next firmware conditional.
+M1002 judge_flag extrude_cali_flag
+; [549] Start a firmware block that runs if extrude_cali_flag is true.
+M622 J1
+    ; [550] Use absolute XYZ coordinates.
+    G90
+    ; [551] Move to X 108.000 mm, Y 1.000 mm, set feedrate to 30000 mm/min.
+    G1 X108.000 Y1.000 F30000
+    ; [552] Use relative XYZ distances from the current position.
+    G91
+    ; [553] Move by Z -0.700 mm, set feedrate to 1200 mm/min.
+    G1 Z-0.700 F1200
+    ; [554] Use absolute XYZ coordinates.
+    G90
+    ; [555] Use relative extrusion. Each E value is a filament amount for that move.
+    M83
+    ; [556] Move to X 128 mm, extrude 10 mm of filament, drawing the second line's initial prime at a speed derived from outer-wall flow.
+    G0 X128 E10  F{outer_wall_volumetric_speed/(24/20)    * 60}
+    ; [557] Move to X 133 mm, extrude .3742 mm of filament, at one quarter of the test speed calculated from outer-wall flow and a 0.3 x 0.5 mm cross-section.
+    G0 X133 E.3742  F{outer_wall_volumetric_speed/(0.3*0.5)/4     * 60}
+    ; [558] Move to X 138 mm, extrude .3742 mm of filament, at the full test speed calculated from outer-wall flow and a 0.3 x 0.5 mm cross-section.
+    G0 X138 E.3742  F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}
+    ; [559] Move to X 143 mm, extrude .3742 mm of filament, at one quarter of the test speed calculated from outer-wall flow and a 0.3 x 0.5 mm cross-section.
+    G0 X143 E.3742  F{outer_wall_volumetric_speed/(0.3*0.5)/4     * 60}
+    ; [560] Move to X 148 mm, extrude .3742 mm of filament, at the full test speed calculated from outer-wall flow and a 0.3 x 0.5 mm cross-section.
+    G0 X148 E.3742  F{outer_wall_volumetric_speed/(0.3*0.5)     * 60}
+    ; [561] Move to X 153 mm, extrude .3742 mm of filament, at one quarter of the test speed calculated from outer-wall flow and a 0.3 x 0.5 mm cross-section.
+    G0 X153 E.3742  F{outer_wall_volumetric_speed/(0.3*0.5)/4     * 60}
+    ; [562] Use relative XYZ distances from the current position.
+    G91
+    ; [563] Move by X 1 mm, Z -0.300 mm, reuse the current feedrate. This starts the end-of-line nozzle move without commanded extrusion.
+    G1 X1 Z-0.300
+    ; [564] Move by X 4 mm, reuse the current feedrate.
+    G1 X4
+    ; [565] Move by Z 1 mm, set feedrate to 1200 mm/min.
+    G1 Z1 F1200
+    ; [566] Use absolute XYZ coordinates.
+    G90
+    ; [567] Wait for queued moves to finish before proceeding.
+    M400
+; [568] End the firmware block for extrude_cali_flag.
+M623
+; [569] Blank separator.
+
+; [570] Move to Z 0.2 mm, reuse the current feedrate.
+G1 Z0.2
+; [571] Blank separator.
+
+; [572] Disabled in the original. If enabled: Wait for queued moves to finish before proceeding.
+;M400
+; [573] Disabled in the original. If enabled: Report 1.717% print progress.
+;M73 P1.717
+; [574] Blank separator.
+
+; [575] Begin the final temperature and accessory setup before printing.
+;========turn off light and wait extrude temperature =============
+; [576] Set printer status 0 (clear the startup status).
+M1002 gcode_claim_action : 0
+; [577] Wait for queued moves to finish before proceeding.
+M400
+; [578] Blank separator.
+
+; [579] Explain the Textured PEI offset. Z homing touches the tops of the plate texture.
+;===== for Textured PEI Plate , lower the nozzle as the nozzle was touching topmost of the texture when homing ==
+; [580] Comment showing the slicer's current build-plate variable.
+;curr_bed_type={curr_bed_type}
+; [581] Slicer condition. Include the following offset only when the chosen plate is Textured PEI.
+{if curr_bed_type=="Textured PEI Plate"}
+; [582] Apply a -0.02 mm Z offset for Textured PEI, lowering the nozzle by 0.02 mm.
+G29.1 Z{-0.02} ; for Textured PEI Plate
+; [583] End the slicer's plate-type condition.
+{endif}
+; [584] Blank separator.
+
+; [585] Switch off Bambu light/laser channel 1.
+M960 S1 P0 ; turn off laser
+; [586] Switch off Bambu light/laser channel 2.
+M960 S2 P0 ; turn off laser
+; [587] Set the default part cooling fan off.
+M106 S0 ; turn off fan
+; [588] Set fan channel 2 off.
+M106 P2 S0 ; turn off big fan
+; [589] Set fan channel 3 off.
+M106 P3 S0 ; turn off chamber fan
+; [590] Blank separator.
+
+; [591] Enable mechanical vibration suppression.
+M975 S1 ; turn on mech mode supression
+; [592] Use absolute XYZ coordinates.
+G90
+; [593] Use relative extrusion. Each E value is a filament amount for that move.
+M83
+; [594] Issue Bambu's special T1000 tool-selection command. Its exact firmware effect is unverified.
+T1000
+; [595] Blank separator.
+
+; [596] Disable software travel limits on X, Y, and Z for service moves.
+M211 X0 Y0 Z0 ;turn off soft endstop
+; [597] Disabled in the original. If enabled: Enable nozzle clog detection.
+;G392 S1 ; turn on clog detection
+; [598] Enable filament mass estimation.
+M1007 S1 ; turn on mass estimation
+; [599] Run a Bambu-specific leveling-related command at the startup handoff. Its exact firmware effect is unverified.
+G29.4
